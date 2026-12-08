@@ -16,10 +16,6 @@ return [
       'h' => 'Meilleur prix garanti',
       'p' => 'Si vous trouvez les mêmes dates moins cher sur Booking, envoyez-nous une capture d’écran : nous vous faisons 10 % de moins sur ce prix.',
     ],
-    [
-      'h' => 'Disponibilités réelles, en temps réel',
-      'p' => 'Le calendrier est synchronisé avec nos autres réservations et se met à jour toutes les 5 minutes : ce qui apparaît libre l’est vraiment.',
-    ],
   ],
   'apt_title' => 'L’appartement en détail',
   'apt_text' => 'Un appartement lumineux et pratique pour couples, amis ou petites familles jusqu’à 3 personnes. Tout le nécessaire pour se sentir chez soi à Rome, même pour les longs séjours.',
@@ -57,11 +53,11 @@ return [
     ],
     [
       'q' => 'Y a-t-il un séjour minimum ?',
-      'a' => 'En général {min_nights} nuits. Cela peut changer selon les périodes : le calendrier indique le minimum pour la date d’arrivée choisie.',
+      'a' => 'En général {min_nights} nuits. Cela peut changer selon les périodes : écrivez-nous vos dates et nous vous répondons rapidement.',
     ],
     [
       'q' => 'Combien coûte la taxe de séjour ?',
-      'a' => 'À Rome, elle est de {tax} € par personne et par nuit, pour les {tax_max} premières nuits. Elle est déjà incluse dans le devis affiché avant l’envoi de la demande.',
+      'a' => 'À Rome, elle est de {tax} € par personne et par nuit, pour les {tax_max} premières nuits. Elle est déjà incluse dans le prix que nous vous indiquons.',
     ],
     [
       'q' => 'Comment aller au Colisée et dans le centre ?',
@@ -73,7 +69,7 @@ return [
     ],
     [
       'q' => 'Comment fonctionne la réservation sur le site ?',
-      'a' => 'Choisissez vos dates dans le calendrier, voyez tout de suite le prix complet et envoyez votre demande. Nous vous répondons pour confirmer : les dates sont bloquées seulement après notre confirmation.',
+      'a' => 'Écrivez-nous sur WhatsApp ou par e-mail avec vos dates et le nombre de voyageurs : nous vous répondons avec la disponibilité et le prix. Si vous trouvez les mêmes dates moins cher sur Booking, envoyez-nous la capture d’écran et nous vous faisons 10 % de moins sur ce prix.',
     ],
     [
       'q' => 'Pourquoi réserver ici plutôt que sur Booking ?',

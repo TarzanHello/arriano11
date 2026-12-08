@@ -16,10 +16,6 @@ return [
       'h' => 'Gwarancja najlepszej ceny',
       'p' => 'Jeśli znajdziesz te same terminy taniej na Booking, wyślij nam zrzut ekranu: obniżymy tę cenę o 10%.',
     ],
-    [
-      'h' => 'Prawdziwa dostępność w czasie rzeczywistym',
-      'p' => 'Kalendarz jest zsynchronizowany z naszymi innymi rezerwacjami i aktualizuje się co 5 minut: to, co widzisz jako wolne, naprawdę jest wolne.',
-    ],
   ],
   'apt_title' => 'Jak wygląda apartament',
   'apt_text' => 'Jasny i praktyczny apartament dla par, przyjaciół lub małych rodzin do 3 osób. Wszystko, czego potrzebujesz, by czuć się w Rzymie jak w domu, także podczas dłuższych pobytów.',
@@ -57,11 +53,11 @@ return [
     ],
     [
       'q' => 'Czy jest minimalna długość pobytu?',
-      'a' => 'Zwykle {min_nights} noce. W niektórych okresach może się zmieniać: kalendarz pokazuje minimum dla wybranej daty przyjazdu.',
+      'a' => 'Zwykle {min_nights} noce. W niektórych okresach może się zmieniać: napisz nam swoje daty, a od razu odpowiemy.',
     ],
     [
       'q' => 'Ile wynosi opłata turystyczna?',
-      'a' => 'W Rzymie wynosi {tax} € od osoby za noc, za pierwsze {tax_max} nocy. Jest już wliczona w wycenę, którą widzisz przed wysłaniem zapytania.',
+      'a' => 'W Rzymie wynosi {tax} € od osoby za noc, za pierwsze {tax_max} nocy. Jest już wliczona w cenę, którą Ci podajemy.',
     ],
     [
       'q' => 'Jak dojechać do Koloseum i do centrum?',
@@ -73,7 +69,7 @@ return [
     ],
     [
       'q' => 'Jak działa rezerwacja na stronie?',
-      'a' => 'Wybierasz daty w kalendarzu, od razu widzisz pełną cenę i wysyłasz zapytanie. Odpowiadamy, żeby potwierdzić: terminy są blokowane dopiero po naszym potwierdzeniu.',
+      'a' => 'Napisz do nas na WhatsAppie lub e-mailem, podając daty i liczbę gości: odpowiemy z informacją o dostępności i cenie. Jeśli znajdziesz te same daty taniej na Booking, wyślij nam zrzut ekranu, a obniżymy tę cenę o 10%.',
     ],
     [
       'q' => 'Dlaczego rezerwować tutaj, a nie na Booking?',

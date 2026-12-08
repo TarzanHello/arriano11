@@ -518,7 +518,7 @@ table.calendar td{ padding:0; }
 
 /* ---------- Why book direct ---------- */
 .why-direct + .section-pad{ padding-top:0; }
-.why-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; }
+.why-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:28px; }
 .why-item{ border-top:4px solid var(--spray); padding-top:14px; }
 .why-item h3{ margin-bottom:6px; }
 .why-item p{ color:var(--ink-soft); margin:0; }

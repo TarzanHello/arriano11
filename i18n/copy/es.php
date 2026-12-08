@@ -16,10 +16,6 @@ return [
       'h' => 'Mejor precio garantizado',
       'p' => 'Si encuentras las mismas fechas más baratas en Booking, envíanos una captura y te hacemos un 10 % menos sobre ese precio.',
     ],
-    [
-      'h' => 'Disponibilidad real, en tiempo real',
-      'p' => 'El calendario está sincronizado con nuestras otras reservas y se actualiza cada 5 minutos: lo que ves libre está realmente libre.',
-    ],
   ],
   'apt_title' => 'Cómo es el apartamento',
   'apt_text' => 'Un apartamento luminoso y práctico para parejas, amigos o familias pequeñas de hasta 3 personas. Todo lo necesario para sentirse en casa en Roma, también en estancias largas.',
@@ -57,11 +53,11 @@ return [
     ],
     [
       'q' => '¿Hay una estancia mínima?',
-      'a' => 'Normalmente {min_nights} noches. Puede cambiar en algunos periodos: el calendario muestra el mínimo para la fecha de llegada que elijas.',
+      'a' => 'Normalmente {min_nights} noches. Puede cambiar en algunos periodos: escríbenos tus fechas y te respondemos enseguida.',
     ],
     [
       'q' => '¿Cuánto es la tasa turística?',
-      'a' => 'En Roma es de {tax} € por persona y noche, durante las primeras {tax_max} noches. Ya está incluida en el presupuesto que ves antes de enviar la solicitud.',
+      'a' => 'En Roma es de {tax} € por persona y noche, durante las primeras {tax_max} noches. Ya está incluida en el precio que te indicamos.',
     ],
     [
       'q' => '¿Cómo llego al Coliseo y al centro?',
@@ -73,7 +69,7 @@ return [
     ],
     [
       'q' => '¿Cómo funciona la reserva en la web?',
-      'a' => 'Elige las fechas en el calendario, ve al momento el precio completo y envía tu solicitud. Te respondemos para confirmar: las fechas se bloquean solo después de nuestra confirmación.',
+      'a' => 'Escríbenos por WhatsApp o por email con las fechas y el número de huéspedes: te respondemos con disponibilidad y precio. Si encuentras las mismas fechas más baratas en Booking, mándanos la captura y te hacemos un 10% menos sobre ese precio.',
     ],
     [
       'q' => '¿Por qué reservar aquí y no en Booking?',

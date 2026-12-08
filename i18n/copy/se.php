@@ -16,10 +16,6 @@ return [
       'h' => 'Bästa pris-garanti',
       'p' => 'Hittar du samma datum billigare på Booking, skicka oss en skärmdump så ger vi dig 10 % rabatt på det priset.',
     ],
-    [
-      'h' => 'Verklig tillgänglighet i realtid',
-      'p' => 'Kalendern är synkad med våra andra bokningar och uppdateras var 5:e minut: det som visas som ledigt är verkligen ledigt.',
-    ],
   ],
   'apt_title' => 'Så ser lägenheten ut',
   'apt_text' => 'En ljus och praktisk lägenhet för par, vänner eller små familjer på upp till 3 personer. Allt du behöver för att känna dig hemma i Rom, även vid längre vistelser.',
@@ -57,11 +53,11 @@ return [
     ],
     [
       'q' => 'Finns det en minsta vistelse?',
-      'a' => 'Oftast {min_nights} nätter. Det kan ändras under vissa perioder: kalendern visar minimum för det ankomstdatum du väljer.',
+      'a' => 'Oftast {min_nights} nätter. Det kan ändras under vissa perioder: skriv dina datum till oss så svarar vi direkt.',
     ],
     [
       'q' => 'Hur mycket är turistskatten?',
-      'a' => 'I Rom är den {tax} € per person och natt, för de första {tax_max} nätterna. Den ingår redan i priset du ser innan du skickar förfrågan.',
+      'a' => 'I Rom är den {tax} € per person och natt, för de första {tax_max} nätterna. Den ingår redan i priset vi uppger.',
     ],
     [
       'q' => 'Hur tar jag mig till Colosseum och centrum?',
@@ -73,7 +69,7 @@ return [
     ],
     [
       'q' => 'Hur fungerar bokningen på webbplatsen?',
-      'a' => 'Välj datum i kalendern, se hela priset direkt och skicka din förfrågan. Vi svarar för att bekräfta: datumen blockeras först efter vår bekräftelse.',
+      'a' => 'Skriv till oss på WhatsApp eller via e-post med datum och antal gäster: vi svarar med tillgänglighet och pris. Hittar du samma datum billigare på Booking, skicka en skärmdump så ger vi dig 10 % rabatt på det priset.',
     ],
     [
       'q' => 'Varför boka här i stället för på Booking?',

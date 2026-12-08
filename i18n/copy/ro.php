@@ -16,10 +16,6 @@ return [
       'h' => 'Cel mai bun preț garantat',
       'p' => 'Dacă găsești aceleași date mai ieftin pe Booking, trimite-ne o captură de ecran: îți facem 10% reducere din acel preț.',
     ],
-    [
-      'h' => 'Disponibilitate reală, în timp real',
-      'p' => 'Calendarul este sincronizat cu celelalte rezervări și se actualizează la fiecare 5 minute: ce vezi liber este chiar liber.',
-    ],
   ],
   'apt_title' => 'Cum arată apartamentul',
   'apt_text' => 'Un apartament luminos și practic pentru cupluri, prieteni sau familii mici de până la 3 persoane. Tot ce îți trebuie ca să te simți acasă la Roma, inclusiv pentru șederi lungi.',
@@ -57,11 +53,11 @@ return [
     ],
     [
       'q' => 'Există o ședere minimă?',
-      'a' => 'De obicei {min_nights} nopți. În unele perioade se poate schimba: calendarul îți arată minimul pentru data de sosire aleasă.',
+      'a' => 'De obicei {min_nights} nopți. În unele perioade se poate schimba: scrie-ne datele tale și îți răspundem imediat.',
     ],
     [
       'q' => 'Cât costă taxa de sejur?',
-      'a' => 'La Roma este de {tax} € de persoană pe noapte, pentru primele {tax_max} nopți. Este deja inclusă în prețul pe care îl vezi înainte de a trimite cererea.',
+      'a' => 'La Roma este de {tax} € de persoană pe noapte, pentru primele {tax_max} nopți. Este deja inclusă în prețul pe care ți-l comunicăm.',
     ],
     [
       'q' => 'Cum ajung la Colosseum și în centru?',
@@ -73,7 +69,7 @@ return [
     ],
     [
       'q' => 'Cum funcționează rezervarea pe site?',
-      'a' => 'Alegi datele în calendar, vezi imediat prețul complet și trimiți cererea. Îți răspundem noi pentru confirmare: datele se blochează doar după confirmarea noastră.',
+      'a' => 'Scrie-ne pe WhatsApp sau pe email datele și numărul de oaspeți: îți răspundem cu disponibilitatea și prețul. Dacă găsești aceleași date mai ieftin pe Booking, trimite-ne captura de ecran și îți facem 10% reducere la acel preț.',
     ],
     [
       'q' => 'De ce să rezerv aici și nu pe Booking?',

@@ -16,10 +16,6 @@ return [
       'h' => 'Best price guaranteed',
       'p' => 'If you find the same dates cheaper on Booking, send us a screenshot and we will give you 10% off that price.',
     ],
-    [
-      'h' => 'Real, live availability',
-      'p' => 'The calendar is synced with our other bookings and updates every 5 minutes: what you see as free really is free.',
-    ],
   ],
   'apt_title' => 'Inside the apartment',
   'apt_text' => 'A bright, practical apartment for couples, friends or small families of up to 3 people. Everything you need to feel at home in Rome, long stays included.',
@@ -57,11 +53,11 @@ return [
     ],
     [
       'q' => 'Is there a minimum stay?',
-      'a' => 'Usually {min_nights} nights. It can change in some periods: the calendar shows the minimum for the arrival date you choose.',
+      'a' => 'Usually {min_nights} nights. It can change in some periods: send us your dates and we’ll reply straight away.',
     ],
     [
       'q' => 'How much is the city tax?',
-      'a' => 'In Rome it is €{tax} per person per night, for the first {tax_max} nights. It is already included in the quote you see before sending your request.',
+      'a' => 'In Rome it is €{tax} per person per night, for the first {tax_max} nights. It is already included in the price we quote you.',
     ],
     [
       'q' => 'How do I get to the Colosseum and the centre?',
@@ -73,7 +69,7 @@ return [
     ],
     [
       'q' => 'How does booking on this website work?',
-      'a' => 'Pick your dates in the calendar, see the full price straight away and send your request. We reply to confirm: the dates are blocked only after our confirmation.',
+      'a' => 'Message us on WhatsApp or by email with your dates and number of guests: we’ll reply with availability and price. If you find the same dates for less on Booking, send us the screenshot and we’ll take 10% off that price.',
     ],
     [
       'q' => 'Why book here instead of on Booking?',

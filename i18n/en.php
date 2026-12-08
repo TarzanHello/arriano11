@@ -28,8 +28,8 @@ return [
       'description' => 'Get in touch with Via Arriano 11 for information and special requests: phone and email.'
     ],
     'booking' => [
-      'title' => 'Availability & prices – book direct',
-      'description' => 'Live calendar with nightly prices: pick your dates and book the Pigneto apartment directly with the owner, no middleman.'
+      'title' => 'Book direct – best price guaranteed',
+      'description' => 'Book the Pigneto apartment directly with the owner: if you find a lower price on Booking, send us the screenshot on WhatsApp and we take 10% off.'
     ],
     'booking_success' => [
       'title' => 'Booking confirmed',

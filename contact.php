@@ -45,11 +45,8 @@ include __DIR__ . '/partials/page-hero.php';
     </div>
 
     <div class="section" style="margin-top:18px;">
-      <div class="notice">
-        <?php echo t('contact.booking_notice'); ?>
-      </div>
+      <?php include __DIR__ . '/partials/price-match.php'; ?>
       <div class="actions" style="margin-top:12px;">
-        <a class="btn" href="<?php echo e(i18n_url('booking')); ?>"><?php echo e(t('contact.cta_calendar')); ?></a>
         <a class="btn secondary" href="<?php echo e(i18n_url('tips')); ?>"><?php echo e(t('contact.cta_tips')); ?></a>
       </div>
     </div>

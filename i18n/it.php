@@ -30,8 +30,8 @@ return [
       'description' => 'Contatta Via Arriano 11 per informazioni e richieste: telefono ed email.'
     ],
     'booking' => [
-      'title' => 'Disponibilità e prezzi – prenota diretto',
-      'description' => 'Calendario in tempo reale con i prezzi per notte: scegli check-in e check-out e prenota direttamente l\'appartamento al Pigneto, senza intermediari.'
+      'title' => 'Prenota diretto – prezzo migliore garantito',
+      'description' => 'Prenota direttamente con il proprietario l\'appartamento al Pigneto: se trovi un prezzo più basso su Booking, mandaci lo screenshot su WhatsApp e ti facciamo il 10% in meno.'
     ],
     'booking_success' => [
       'title' => 'Prenotazione confermata',
