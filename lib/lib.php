@@ -15,6 +15,16 @@ if (php_sapi_name() !== 'cli') {
   @ini_set('log_errors', '1');
 }
 
+// Debug only: print fatal errors even where the host ignores display_errors.
+if ($__via_debug) {
+  register_shutdown_function(function () {
+    $err = error_get_last();
+    if ($err && in_array($err['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR], true)) {
+      echo '<pre style="white-space:pre-wrap;font:14px monospace;padding:16px">ERRORE PHP: ' . htmlspecialchars($err['message'] . ' in ' . $err['file'] . ':' . $err['line'], ENT_QUOTES, 'UTF-8') . '</pre>';
+    }
+  });
+}
+
 function e($value) {
   return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
