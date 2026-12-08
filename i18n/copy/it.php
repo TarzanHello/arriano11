@@ -16,10 +16,6 @@ return [
       'h' => 'Prezzo migliore garantito',
       'p' => 'Se trovi le stesse date a meno su Booking, mandaci lo screenshot: ti facciamo il 10% in meno su quel prezzo.',
     ],
-    [
-      'h' => 'Disponibilità vera, in tempo reale',
-      'p' => 'Il calendario è collegato alle altre prenotazioni e si aggiorna ogni 5 minuti: quello che vedi libero è davvero libero.',
-    ],
   ],
   'apt_title' => 'Com’è fatto l’appartamento',
   'apt_text' => 'Un appartamento luminoso e pratico, pensato per coppie, amici o piccole famiglie fino a 3 persone. Tutto quello che serve per sentirsi a casa a Roma, anche per soggiorni lunghi.',
@@ -57,11 +53,11 @@ return [
     ],
     [
       'q' => 'Qual è il soggiorno minimo?',
-      'a' => 'Di norma {min_nights} notti. In alcuni periodi può cambiare: il calendario ti mostra il minimo per la data di arrivo che scegli.',
+      'a' => 'Di norma {min_nights} notti. In alcuni periodi può cambiare: scrivici le tue date e ti rispondiamo subito.',
     ],
     [
       'q' => 'Quanto costa la tassa di soggiorno?',
-      'a' => 'A Roma è di {tax} € a persona per notte, per le prime {tax_max} notti. È già calcolata nel preventivo che vedi prima di inviare la richiesta.',
+      'a' => 'A Roma è di {tax} € a persona per notte, per le prime {tax_max} notti. È già inclusa nel prezzo che ti comunichiamo.',
     ],
     [
       'q' => 'Come arrivo al Colosseo e in centro?',
@@ -73,7 +69,7 @@ return [
     ],
     [
       'q' => 'Come funziona la prenotazione dal sito?',
-      'a' => 'Scegli le date nel calendario, vedi subito il prezzo completo e invii la richiesta. Ti rispondiamo noi per confermare: le date si bloccano solo dopo la nostra conferma.',
+      'a' => 'Scrivici su WhatsApp o per email con le date e il numero di ospiti: ti rispondiamo con disponibilità e prezzo. Se trovi le stesse date a meno su Booking, mandaci lo screenshot e ti facciamo il 10% in meno.',
     ],
     [
       'q' => 'Perché prenotare sul sito invece che su Booking?',

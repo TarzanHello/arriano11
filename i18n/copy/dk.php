@@ -16,10 +16,6 @@ return [
       'h' => 'Bedste pris-garanti',
       'p' => 'Finder du de samme datoer billigere på Booking, så send os et skærmbillede, og vi giver dig 10 % rabat på den pris.',
     ],
-    [
-      'h' => 'Rigtig ledighed i realtid',
-      'p' => 'Kalenderen er synkroniseret med vores andre bookinger og opdateres hvert 5. minut: det, der vises som ledigt, er virkelig ledigt.',
-    ],
   ],
   'apt_title' => 'Sådan ser lejligheden ud',
   'apt_text' => 'En lys og praktisk lejlighed til par, venner eller små familier på op til 3 personer. Alt hvad du behøver for at føle dig hjemme i Rom, også ved længere ophold.',
@@ -57,11 +53,11 @@ return [
     ],
     [
       'q' => 'Er der et minimumsophold?',
-      'a' => 'Normalt {min_nights} nætter. Det kan ændre sig i visse perioder: kalenderen viser minimum for den ankomstdato, du vælger.',
+      'a' => 'Normalt {min_nights} nætter. Det kan ændre sig i visse perioder: skriv dine datoer til os, så svarer vi med det samme.',
     ],
     [
       'q' => 'Hvor meget er turistskatten?',
-      'a' => 'I Rom er den {tax} € pr. person pr. nat, for de første {tax_max} nætter. Den er allerede med i prisen, du ser, før du sender din forespørgsel.',
+      'a' => 'I Rom er den {tax} € pr. person pr. nat, for de første {tax_max} nætter. Den er allerede med i prisen, vi oplyser dig.',
     ],
     [
       'q' => 'Hvordan kommer jeg til Colosseum og centrum?',
@@ -73,7 +69,7 @@ return [
     ],
     [
       'q' => 'Hvordan fungerer booking på hjemmesiden?',
-      'a' => 'Vælg datoer i kalenderen, se hele prisen med det samme og send din forespørgsel. Vi svarer for at bekræfte: datoerne blokeres først efter vores bekræftelse.',
+      'a' => 'Skriv til os på WhatsApp eller via e-mail med datoer og antal gæster: vi svarer med ledighed og pris. Finder du de samme datoer billigere på Booking, så send os et skærmbillede, og vi giver dig 10 % rabat på den pris.',
     ],
     [
       'q' => 'Hvorfor booke her i stedet for på Booking?',

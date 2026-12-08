@@ -1,0 +1,102 @@
+# Caricamento automatico del sito su Aruba via FTP.
+# Ad ogni push su main carica SOLO i file cambiati in quel push.
+# La cartella data/ (prenotazioni, password, token) NON viene mai toccata,
+# e nessun file viene cancellato dal server.
+# Da GitHub > Actions > "Deploy su Aruba" > "Run workflow" si può anche
+# ricaricare tutto il sito (sempre tranne data/).
+name: Deploy su Aruba
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Carica TUTTI i file del sito (tranne data/)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-aruba
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Installa lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Elenco dei file da caricare
+        env:
+          BEFORE: ${{ github.event.before }}
+          FULL: ${{ inputs.full }}
+        run: |
+          if [ "$FULL" = "true" ] || [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git ls-files > all.txt
+          else
+            git diff --name-only --diff-filter=ACMRT "$BEFORE" "$GITHUB_SHA" > all.txt
+          fi
+          # Mai caricare: dati di produzione, file di GitHub
+          grep -v -E '^(data/|\.github/|\.gitignore$)' all.txt > upload.txt || true
+          echo "File da caricare: $(wc -l < upload.txt)"
+          cat upload.txt
+
+      - name: Carica su Aruba via FTP
+        env:
+          FTP_ADDRESS: ${{ secrets.FTP_ADDRESS }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -e
+          if [ ! -s upload.txt ]; then echo "Niente da caricare."; exit 0; fi
+
+          # FTP_ADDRESS può essere "ftp.dominio.it", "ftp://ftp.dominio.it" o "ftp.dominio.it/cartella"
+          ADDR="$(echo "$FTP_ADDRESS" | tr -d '[:space:]')"
+          ADDR="${ADDR#ftp://}"; ADDR="${ADDR#ftps://}"
+          HOST="${ADDR%%/*}"
+          EXTRA=""; [ "$HOST" != "$ADDR" ] && EXTRA="${ADDR#*/}"
+
+          SETTINGS="set ftp:ssl-allow true; set ssl:verify-certificate false; set ftp:passive-mode true; set net:max-retries 3; set net:timeout 30; set net:reconnect-interval-base 5"
+
+          # Trova la cartella del sito sul server: quella che contiene già lib/config.php
+          ROOT=""
+          for d in "$EXTRA" "." "www.viaarriano11.it" "viaarriano11.it" "public_html" "htdocs" "www"; do
+            [ -z "$d" ] && continue
+            if lftp -c "$SETTINGS; open --env-password -u \"$FTP_USER\" \"$HOST\"; cd \"$d\" && cls -1 lib/" 2>/dev/null | grep -q "config.php"; then
+              ROOT="$d"; break
+            fi
+          done
+          if [ -z "$ROOT" ]; then
+            echo "ERRORE: non trovo la cartella del sito sul server (nessuna cartella con lib/config.php). Non carico nulla."
+            echo "Contenuto della cartella iniziale FTP:"
+            lftp -c "$SETTINGS; open --env-password -u \"$FTP_USER\" \"$HOST\"; cls -1" || true
+            exit 1
+          fi
+          echo "Cartella del sito sul server: $ROOT"
+
+          {
+            echo "$SETTINGS"
+            echo "set cmd:fail-exit true"
+            echo "open --env-password -u \"$FTP_USER\" \"$HOST\""
+            echo "cd \"$ROOT\""
+            while IFS= read -r f; do
+              [ -f "$f" ] || continue
+              dir="$(dirname "$f")"
+              if [ "$dir" = "." ]; then
+                echo "put \"$f\" -o \"$f\""
+              else
+                echo "mkdir -p -f \"$dir\""
+                echo "put \"$f\" -o \"$f\""
+              fi
+            done < upload.txt
+            echo "bye"
+          } > upload.lftp
+
+          lftp -f upload.lftp
+          echo "Caricamento completato: $(wc -l < upload.txt) file."

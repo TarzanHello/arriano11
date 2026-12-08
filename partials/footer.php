@@ -159,7 +159,6 @@ if ($email === '') {
   $v_site = @filemtime(__DIR__ . '/../assets/js/site.js') ?: 1;
   $v_carousel = @filemtime(__DIR__ . '/../assets/js/carousel.js') ?: 1;
   $v_lightbox = @filemtime(__DIR__ . '/../assets/js/lightbox.js') ?: 1;
-  $v_calendar = @filemtime(__DIR__ . '/../assets/js/calendar.js') ?: 1;
   $v_cookie = @filemtime(__DIR__ . '/../assets/js/cookie-consent.js') ?: 1;
 ?>
 <script src="/assets/js/site.js?v=<?php echo e((string)$v_site); ?>" defer></script>
@@ -170,9 +169,6 @@ if ($email === '') {
   <?php $v_itin = @filemtime(__DIR__ . '/../assets/js/itinerary.js') ?: 1; ?>
   <script src="/assets/vendor/leaflet/leaflet.js?v=1.9.4" defer></script>
   <script src="/assets/js/itinerary.js?v=<?php echo e((string)$v_itin); ?>" defer></script>
-<?php endif; ?>
-<?php if ($routeNow === 'booking'): ?>
-  <script src="/assets/js/calendar.js?v=<?php echo e((string)$v_calendar); ?>" defer></script>
 <?php endif; ?>
 <?php $gaId = (string)($store['settings']['ga4_id'] ?? ''); ?>
 <?php if (preg_match('/^G-[A-Z0-9]{4,20}$/', $gaId)): ?>

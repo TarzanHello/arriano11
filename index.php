@@ -60,28 +60,6 @@ $guide = i18n_get('neighborhood_guide');
     </div>
   </section>
 
-  <!-- Quick availability: opens the booking calendar with the dates already selected -->
-  <div class="container quick-book">
-    <form action="<?php echo e(i18n_url('booking')); ?>" method="get" aria-label="<?php echo e(t('booking.availability_title')); ?>">
-      <label>
-        <span><?php echo e(t('booking.labels.checkin')); ?></span>
-        <input type="date" name="start" min="<?php echo e($today); ?>" required>
-      </label>
-      <label>
-        <span><?php echo e(t('booking.labels.checkout')); ?></span>
-        <input type="date" name="end" min="<?php echo e($tomorrow); ?>" required>
-      </label>
-      <label>
-        <span><?php echo e(t('booking.labels.guests')); ?></span>
-        <select name="guests">
-          <option value="1">1</option>
-          <option value="2" selected>2</option>
-          <option value="3">3</option>
-        </select>
-      </label>
-      <button class="btn primary" type="submit"><?php echo e(t('home.spaces.cta_availability')); ?></button>
-    </form>
-  </div>
 
   <!-- Route: the real Metro C trip from the door to the Colosseum -->
   <section class="route" aria-labelledby="route-title">

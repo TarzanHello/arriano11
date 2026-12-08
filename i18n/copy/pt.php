@@ -16,10 +16,6 @@ return [
       'h' => 'Melhor preço garantido',
       'p' => 'Se encontrar as mesmas datas mais baratas no Booking, envie-nos uma captura de ecrã e fazemos-lhe 10% de desconto sobre esse preço.',
     ],
-    [
-      'h' => 'Disponibilidade real, em tempo real',
-      'p' => 'O calendário está sincronizado com as nossas outras reservas e atualiza-se a cada 5 minutos: o que aparece livre está mesmo livre.',
-    ],
   ],
   'apt_title' => 'Como é o apartamento',
   'apt_text' => 'Um apartamento luminoso e prático para casais, amigos ou pequenas famílias até 3 pessoas. Tudo o que precisa para se sentir em casa em Roma, também em estadias longas.',
@@ -57,11 +53,11 @@ return [
     ],
     [
       'q' => 'Há estadia mínima?',
-      'a' => 'Normalmente {min_nights} noites. Pode mudar em alguns períodos: o calendário mostra o mínimo para a data de chegada escolhida.',
+      'a' => 'Normalmente {min_nights} noites. Pode mudar em alguns períodos: envie-nos as suas datas e respondemos logo.',
     ],
     [
       'q' => 'Quanto custa a taxa turística?',
-      'a' => 'Em Roma é de {tax} € por pessoa por noite, nas primeiras {tax_max} noites. Já está incluída no orçamento que vê antes de enviar o pedido.',
+      'a' => 'Em Roma é de {tax} € por pessoa por noite, nas primeiras {tax_max} noites. Já está incluída no preço que lhe indicamos.',
     ],
     [
       'q' => 'Como chego ao Coliseu e ao centro?',
@@ -73,7 +69,7 @@ return [
     ],
     [
       'q' => 'Como funciona a reserva no site?',
-      'a' => 'Escolha as datas no calendário, veja logo o preço completo e envie o pedido. Respondemos para confirmar: as datas só ficam bloqueadas depois da nossa confirmação.',
+      'a' => 'Escreva-nos por WhatsApp ou e-mail com as datas e o número de hóspedes: respondemos com a disponibilidade e o preço. Se encontrar as mesmas datas mais baratas no Booking, envie-nos a captura de ecrã e fazemos-lhe 10% a menos sobre esse preço.',
     ],
     [
       'q' => 'Porque reservar aqui e não no Booking?',

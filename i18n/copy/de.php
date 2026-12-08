@@ -16,10 +16,6 @@ return [
       'h' => 'Bestpreis-Garantie',
       'p' => 'Finden Sie dieselben Daten günstiger auf Booking, schicken Sie uns einen Screenshot: Wir geben Ihnen 10 % Rabatt auf diesen Preis.',
     ],
-    [
-      'h' => 'Echte Verfügbarkeit in Echtzeit',
-      'p' => 'Der Kalender ist mit unseren anderen Buchungen verbunden und wird alle 5 Minuten aktualisiert: Was frei angezeigt wird, ist wirklich frei.',
-    ],
   ],
   'apt_title' => 'Die Wohnung im Detail',
   'apt_text' => 'Eine helle, praktische Wohnung für Paare, Freunde oder kleine Familien bis 3 Personen. Alles, was Sie brauchen, um sich in Rom zu Hause zu fühlen – auch für längere Aufenthalte.',
@@ -57,11 +53,11 @@ return [
     ],
     [
       'q' => 'Gibt es einen Mindestaufenthalt?',
-      'a' => 'In der Regel {min_nights} Nächte. In manchen Zeiträumen kann er abweichen: Der Kalender zeigt das Minimum für das gewählte Anreisedatum.',
+      'a' => 'In der Regel {min_nights} Nächte. In manchen Zeiträumen kann er abweichen: Schreiben Sie uns Ihre Daten und wir antworten umgehend.',
     ],
     [
       'q' => 'Wie hoch ist die Kurtaxe?',
-      'a' => 'In Rom beträgt sie {tax} € pro Person und Nacht, für die ersten {tax_max} Nächte. Sie ist bereits im Preis enthalten, den Sie vor dem Absenden der Anfrage sehen.',
+      'a' => 'In Rom beträgt sie {tax} € pro Person und Nacht, für die ersten {tax_max} Nächte. Sie ist bereits im Preis enthalten, den wir Ihnen nennen.',
     ],
     [
       'q' => 'Wie komme ich zum Kolosseum und ins Zentrum?',
@@ -73,7 +69,7 @@ return [
     ],
     [
       'q' => 'Wie funktioniert die Buchung auf der Website?',
-      'a' => 'Wählen Sie Ihre Daten im Kalender, sehen Sie sofort den Gesamtpreis und senden Sie Ihre Anfrage. Wir antworten zur Bestätigung: Die Daten werden erst nach unserer Bestätigung blockiert.',
+      'a' => 'Schreiben Sie uns per WhatsApp oder E-Mail Ihre Daten und die Anzahl der Gäste: Wir antworten mit Verfügbarkeit und Preis. Finden Sie dieselben Daten auf Booking günstiger, schicken Sie uns den Screenshot und Sie erhalten 10 % weniger auf diesen Preis.',
     ],
     [
       'q' => 'Warum hier statt auf Booking buchen?',
