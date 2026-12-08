@@ -15,6 +15,10 @@ on:
         description: "Carica TUTTI i file del sito (tranne data/)"
         type: boolean
         default: false
+      solo_verifica:
+        description: "Non caricare nulla: controlla solo che i file sul server siano completi"
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-aruba
@@ -23,7 +27,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,8 +40,9 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           FULL: ${{ inputs.full }}
+          ONLYCHECK: ${{ inputs.solo_verifica }}
         run: |
-          if [ "$FULL" = "true" ] || [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+          if [ "$FULL" = "true" ] || [ "$ONLYCHECK" = "true" ] || [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
             git ls-files > all.txt
           else
             git diff --name-only --diff-filter=ACMRT "$BEFORE" "$GITHUB_SHA" > all.txt
@@ -52,6 +57,7 @@ jobs:
           FTP_ADDRESS: ${{ secrets.FTP_ADDRESS }}
           FTP_USER: ${{ secrets.FTP_USER }}
           LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          ONLYCHECK: ${{ inputs.solo_verifica }}
         run: |
           set -e
           if [ ! -s upload.txt ]; then echo "Niente da caricare."; exit 0; fi
@@ -89,18 +95,32 @@ jobs:
           up() { $CURL --ftp-create-dirs -T "$1" "$BASE/$1"; }
           size_remote() { $CURL -I "$BASE/$1" 2>/dev/null | tr -d '\r' | awk -F': ' 'tolower($1)=="content-length"{print $2}'; }
 
-          n=0
-          while IFS= read -r f; do
-            [ -f "$f" ] || continue
-            up "$f"; n=$((n+1))
-            if [ $((n % 25)) -eq 0 ]; then echo "  caricati $n file..."; fi
-          done < upload.txt
+          if [ "$ONLYCHECK" != "true" ]; then
+            n=0
+            while IFS= read -r f; do
+              [ -f "$f" ] || continue
+              up "$f"; n=$((n+1))
+              if [ $((n % 25)) -eq 0 ]; then echo "  caricati $n file..."; fi
+            done < upload.txt
+          fi
 
-          # Verifica: ogni file sul server deve avere la stessa dimensione di quello su GitHub
-          bad=0
+          # Verifica veloce: un elenco per cartella (lftp legge bene, il problema era solo in scrittura)
+          awk -F/ '{ if (NF>1) { $NF=""; d=$0; gsub(/ /,"/",d); sub(/\/$/,"",d); print d } else print "." }' upload.txt | sort -u > dirs.txt
+          {
+            echo "$SETTINGS"
+            echo "open --env-password -u \"$FTP_USER\" \"$HOST\""
+            echo "cd \"$ROOT\""
+            while IFS= read -r d; do
+              if [ "$d" = "." ]; then echo "cls -l"; else echo "cls -l \"$d/\""; fi
+            done < dirs.txt
+          } > list.lftp
+          lftp -f list.lftp 2>/dev/null | awk '$1 ~ /^-/ { print $NF "\t" $4 }' > remote_sizes.txt || true
+          bad=0; checked=0
           while IFS= read -r f; do
             [ -f "$f" ] || continue
-            want=$(stat -c %s "$f"); got=$(size_remote "$f")
+            want=$(stat -c %s "$f")
+            got=$(awk -F'\t' -v k="$f" '$1==k {print $2; exit}' remote_sizes.txt)
+            checked=$((checked+1))
             if [ "$got" != "$want" ]; then
               echo "Dimensione diversa, ricarico: $f (server ${got:-?} / atteso $want)"
               up "$f"; got=$(size_remote "$f")
@@ -108,6 +128,7 @@ jobs:
             fi
           done < upload.txt
           rm -f "$RUNNER_TEMP/netrc"
+          echo "File controllati: $checked"
           if [ $bad -gt 0 ]; then echo "ERRORE: $bad file non caricati correttamente."; exit 1; fi
           echo "Verifica dimensioni: tutto ok."
           echo "Caricamento completato: $(wc -l < upload.txt) file."
