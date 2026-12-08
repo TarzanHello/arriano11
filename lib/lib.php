@@ -20,6 +20,7 @@ if ($__via_debug) {
   register_shutdown_function(function () {
     $err = error_get_last();
     if ($err && in_array($err['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR], true)) {
+      if (!headers_sent()) { http_response_code(200); header('Content-Type: text/html; charset=utf-8'); }
       echo '<pre style="white-space:pre-wrap;font:14px monospace;padding:16px">ERRORE PHP: ' . htmlspecialchars($err['message'] . ' in ' . $err['file'] . ':' . $err['line'], ENT_QUOTES, 'UTF-8') . '</pre>';
     }
   });
