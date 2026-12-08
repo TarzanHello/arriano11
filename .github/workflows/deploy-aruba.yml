@@ -80,23 +80,34 @@ jobs:
           fi
           echo "Cartella del sito sul server: $ROOT"
 
-          {
-            echo "$SETTINGS"
-            echo "set cmd:fail-exit true"
-            echo "open --env-password -u \"$FTP_USER\" \"$HOST\""
-            echo "cd \"$ROOT\""
-            while IFS= read -r f; do
-              [ -f "$f" ] || continue
-              dir="$(dirname "$f")"
-              if [ "$dir" = "." ]; then
-                echo "put \"$f\" -o \"$f\""
-              else
-                echo "mkdir -p -f \"$dir\""
-                echo "put \"$f\" -o \"$f\""
-              fi
-            done < upload.txt
-            echo "bye"
-          } > upload.lftp
+          # Upload con curl (lftp+TLS tronca i file a 16 KB su questo server).
+          umask 077
+          printf 'machine %s login %s password %s\n' "$HOST" "$FTP_USER" "$LFTP_PASSWORD" > "$RUNNER_TEMP/netrc"
+          CURL="curl -sS --ssl -k --netrc-file $RUNNER_TEMP/netrc --retry 3 --retry-delay 2 --connect-timeout 30"
+          BASE="ftp://$HOST/$ROOT"; [ "$ROOT" = "." ] && BASE="ftp://$HOST"
 
-          lftp -f upload.lftp
+          up() { $CURL --ftp-create-dirs -T "$1" "$BASE/$1"; }
+          size_remote() { $CURL -I "$BASE/$1" 2>/dev/null | tr -d '\r' | awk -F': ' 'tolower($1)=="content-length"{print $2}'; }
+
+          n=0
+          while IFS= read -r f; do
+            [ -f "$f" ] || continue
+            up "$f"; n=$((n+1))
+            if [ $((n % 25)) -eq 0 ]; then echo "  caricati $n file..."; fi
+          done < upload.txt
+
+          # Verifica: ogni file sul server deve avere la stessa dimensione di quello su GitHub
+          bad=0
+          while IFS= read -r f; do
+            [ -f "$f" ] || continue
+            want=$(stat -c %s "$f"); got=$(size_remote "$f")
+            if [ "$got" != "$want" ]; then
+              echo "Dimensione diversa, ricarico: $f (server ${got:-?} / atteso $want)"
+              up "$f"; got=$(size_remote "$f")
+              if [ "$got" != "$want" ]; then echo "ERRORE: $f ancora diverso (${got:-?} / $want)"; bad=$((bad+1)); fi
+            fi
+          done < upload.txt
+          rm -f "$RUNNER_TEMP/netrc"
+          if [ $bad -gt 0 ]; then echo "ERRORE: $bad file non caricati correttamente."; exit 1; fi
+          echo "Verifica dimensioni: tutto ok."
           echo "Caricamento completato: $(wc -l < upload.txt) file."
