@@ -8,7 +8,7 @@ return [
   'default_lang' => 'it',
 
   // Debug: when true, PHP errors may be displayed. Keep false in production.
-  'debug' => false,
+  'debug' => true, // TEMPORANEO: mostra l'errore a schermo, rimettere false
 
   // Security: restrict which Host headers we consider valid when generating absolute URLs
   // (Stripe redirects, canonical URLs, emails). Adjust if you use a different domain.
