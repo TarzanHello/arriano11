@@ -1,0 +1,26 @@
+# Verifica di sola lettura (avvio manuale): risposta del sito e permessi dei file su Aruba.
+name: Diagnosi sito
+on:
+  workflow_dispatch:
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Risposta del sito
+        run: |
+          for u in / /robots.txt /admin/login.php; do
+            echo "=== $u"; curl -sS -A "Mozilla/5.0" -D - -o body.txt "https://www.viaarriano11.it$u" | head -12; head -c 1500 body.txt; echo; done
+      - name: File sul server (solo elenco)
+        env:
+          FTP_ADDRESS: ${{ secrets.FTP_ADDRESS }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          ADDR="$(echo "$FTP_ADDRESS" | tr -d '[:space:]')"; ADDR="${ADDR#ftp://}"; HOST="${ADDR%%/*}"
+          S="set ftp:ssl-allow true; set ssl:verify-certificate false; open --env-password -u \"$FTP_USER\" \"$HOST\""
+          echo "--- radice FTP"; lftp -c "$S; cls -la" || true
+          echo "--- cartella sito"; lftp -c "$S; cd www.viaarriano11.it; cls -la" || true
+          echo "--- lib"; lftp -c "$S; cd www.viaarriano11.it; cls -la lib/" || true
+          echo "--- htaccess sul server (prime righe)"; lftp -c "$S; cd www.viaarriano11.it; cat .htaccess" | head -8 || true
+          for d in logs log www.viaarriano11.it/logs; do echo "--- $d"; lftp -c "$S; cls -la $d" 2>/dev/null | tail -8 || true; done
